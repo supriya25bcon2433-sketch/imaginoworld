@@ -1,0 +1,1580 @@
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Greenfield Connect — Not just a school website.</title>
+<meta name="description" content="Everything about Greenfield Academy, Pune — in one place. Built for students, parents, teachers and the principal." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          dyslexic: ['OpenDyslexic', 'Comic Sans MS', 'system-ui'],
+          display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+        },
+        colors: {
+          ink: {
+            950: '#07090d',
+            900: '#0b0d12',
+            800: '#12151c',
+            700: '#1a1e28',
+            600: '#242936',
+          },
+          sun: {
+            400: '#fbbf24',
+            500: '#f59e0b',
+            600: '#d97706',
+          },
+          mint: {
+            400: '#5eead4',
+            500: '#14b8a6',
+            600: '#0d9488',
+          },
+          rose: { 400: '#fb7185', 500: '#f43f5e' },
+          sky: { 400: '#38bdf8', 500: '#0ea5e9' }
+        },
+        boxShadow: {
+          glow: '0 0 40px -10px rgba(251, 191, 36, 0.35)',
+          soft: '0 10px 40px -15px rgba(0,0,0,0.5)',
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    background: #0b0d12;
+    color: #e5e7eb;
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-display { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  /* Dyslexia friendly mode */
+  body.dyslexic, body.dyslexic * {
+    font-family: 'OpenDyslexic', 'Comic Sans MS', 'Trebuchet MS', sans-serif !important;
+    letter-spacing: 0.04em;
+    word-spacing: 0.08em;
+    line-height: 1.75 !important;
+  }
+
+  /* Light mode overrides */
+  html:not(.dark) body { background: #fafaf7; color: #111827; }
+  html:not(.dark) .surface { background: #ffffff; border-color: #e5e7eb; }
+  html:not(.dark) .ink-card { background: #ffffff; border-color: #e5e7eb; }
+  html:not(.dark) .text-muted { color: #6b7280; }
+  html:not(.dark) .nav-blur { background: rgba(255,255,255,0.75); border-color: #e5e7eb; }
+  html:not(.dark) .hero-bg { background: radial-gradient(1200px 600px at 80% -10%, rgba(251,191,36,0.25), transparent 60%), radial-gradient(900px 500px at 0% 10%, rgba(20,184,166,0.2), transparent 60%), #fafaf7; }
+  html:not(.dark) .ink-card { color: #111827; }
+
+  .nav-blur {
+    background: rgba(11, 13, 18, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .hero-bg {
+    background:
+      radial-gradient(1000px 500px at 85% -10%, rgba(251, 191, 36, 0.18), transparent 60%),
+      radial-gradient(800px 400px at 0% 20%, rgba(20, 184, 166, 0.18), transparent 60%),
+      #0b0d12;
+  }
+
+  .ink-card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .surface {
+    background: #12151c;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .text-muted { color: #9ca3af; }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #111827; font-weight: 700;
+    box-shadow: 0 10px 30px -10px rgba(251, 191, 36, 0.5);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 40px -10px rgba(251,191,36,0.65); }
+
+  .btn-ghost {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all .15s ease;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+  .role-card {
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .role-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(251, 191, 36, 0.4);
+    box-shadow: 0 20px 40px -20px rgba(251, 191, 36, 0.3);
+  }
+
+  .problem-card {
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .problem-card:hover { transform: translateY(-2px); border-color: rgba(251,191,36,0.3); }
+
+  .fade-in { animation: fadeIn .6s ease both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+  .marquee {
+    display: flex; gap: 2rem;
+    animation: scroll 40s linear infinite;
+  }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Chat bubbles */
+  .bubble-user { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #111827; }
+  .bubble-ai { background: #1a1e28; border: 1px solid rgba(255,255,255,0.08); }
+
+  /* Mood emoji */
+  .mood-btn { transition: transform .15s ease, background .15s ease; }
+  .mood-btn:hover { transform: scale(1.1); }
+  .mood-btn.active { background: rgba(251,191,36,0.15); border-color: #fbbf24; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+  /* Modal */
+  .modal-backdrop {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+  }
+
+  /* Tab underline */
+  .tab-active { color: #fbbf24; border-bottom-color: #fbbf24; }
+
+  /* Phone mockup */
+  .phone-frame {
+    background: #0b0d12;
+    border: 10px solid #1a1e28;
+    border-radius: 36px;
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.7), inset 0 0 0 2px rgba(255,255,255,0.04);
+  }
+
+  /* Pricing highlight */
+  .price-highlight {
+    background: linear-gradient(180deg, rgba(251,191,36,0.08), rgba(251,191,36,0));
+    border: 1px solid rgba(251,191,36,0.35);
+  }
+
+  /* Toggle switch */
+  .switch { width: 44px; height: 24px; background: #242936; border-radius: 999px; position: relative; cursor: pointer; transition: background .2s; }
+  .switch::after { content:''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform .2s; }
+  .switch.on { background: #fbbf24; }
+  .switch.on::after { transform: translateX(20px); background: #111827; }
+
+  /* Focus */
+  button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* QR code pattern */
+  .qr-pattern {
+    background-image:
+      linear-gradient(45deg, #111 25%, transparent 25%),
+      linear-gradient(-45deg, #111 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #111 75%),
+      linear-gradient(-45deg, transparent 75%, #111 75%);
+    background-size: 8px 8px;
+    background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+  }
+
+  .stagger > * { opacity: 0; animation: fadeIn .5s ease forwards; }
+  .stagger > *:nth-child(1) { animation-delay: .05s; }
+  .stagger > *:nth-child(2) { animation-delay: .12s; }
+  .stagger > *:nth-child(3) { animation-delay: .19s; }
+  .stagger > *:nth-child(4) { animation-delay: .26s; }
+  .stagger > *:nth-child(5) { animation-delay: .33s; }
+  .stagger > *:nth-child(6) { animation-delay: .40s; }
+
+  .progress-bar {
+    height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden;
+  }
+  .progress-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #fbbf24, #14b8a6); border-radius: 999px; }
+
+  .voice-wave {
+    display: inline-flex; align-items: center; gap: 3px; height: 24px;
+  }
+  .voice-wave span {
+    display: block; width: 3px; background: #fbbf24; border-radius: 2px;
+    animation: wave 1.2s ease-in-out infinite;
+  }
+  .voice-wave span:nth-child(1) { height: 40%; animation-delay: 0s; }
+  .voice-wave span:nth-child(2) { height: 70%; animation-delay: .1s; }
+  .voice-wave span:nth-child(3) { height: 100%; animation-delay: .2s; }
+  .voice-wave span:nth-child(4) { height: 60%; animation-delay: .3s; }
+  .voice-wave span:nth-child(5) { height: 90%; animation-delay: .4s; }
+  .voice-wave span:nth-child(6) { height: 50%; animation-delay: .5s; }
+  .voice-wave span:nth-child(7) { height: 80%; animation-delay: .6s; }
+  @keyframes wave { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+
+  .dot-pulse {
+    width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  }
+
+  @media (max-width: 640px) {
+    .phone-frame { border-width: 8px; border-radius: 28px; }
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-50 nav-blur">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-2.5 shrink-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sun-400 to-sun-600 flex items-center justify-center shadow-glow">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 text-ink-900" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+      </div>
+      <div class="leading-tight">
+        <div class="font-display font-extrabold text-base sm:text-lg">Greenfield<span class="text-sun-400">Connect</span></div>
+        <div class="text-[10px] text-muted uppercase tracking-wider hidden sm:block">Pune · Est. 1998</div>
+      </div>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1 text-sm">
+      <a href="#problems" class="px-3 py-2 rounded-lg hover:bg-white/5">Why this?</a>
+      <a href="#how" class="px-3 py-2 rounded-lg hover:bg-white/5">How it works</a>
+      <a href="#portals" class="px-3 py-2 rounded-lg hover:bg-white/5">Portals</a>
+      <a href="#pricing" class="px-3 py-2 rounded-lg hover:bg-white/5">Pricing</a>
+      <a href="#contact" class="px-3 py-2 rounded-lg hover:bg-white/5">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button id="langToggle" class="chip hover:bg-white/10" aria-label="Toggle language">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        <span id="langLabel">EN</span>
+      </button>
+      <button id="dysToggle" class="chip hover:bg-white/10 hidden sm:inline-flex" aria-label="Toggle dyslexia friendly font" title="Dyslexia-friendly font">
+        <span class="font-bold">Aa</span>
+      </button>
+      <button id="themeToggle" class="chip hover:bg-white/10" aria-label="Toggle theme">
+        <svg id="iconMoon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a href="#portals" class="btn-primary px-3 sm:px-4 py-2 rounded-xl text-sm hidden sm:inline-flex items-center gap-1.5">
+        <span data-i18n="login">Log in</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <button id="mobileMenuBtn" class="lg:hidden chip" aria-label="Menu">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="lg:hidden hidden border-t border-white/5 bg-ink-900/95 backdrop-blur">
+    <div class="px-4 py-3 flex flex-col gap-1 text-sm">
+      <a href="#problems" class="px-3 py-2.5 rounded-lg hover:bg-white/5">Why this?</a>
+      <a href="#how" class="px-3 py-2.5 rounded-lg hover:bg-white/5">How it works</a>
+      <a href="#portals" class="px-3 py-2.5 rounded-lg hover:bg-white/5">Portals</a>
+      <a href="#pricing" class="px-3 py-2.5 rounded-lg hover:bg-white/5">Pricing</a>
+      <a href="#contact" class="px-3 py-2.5 rounded-lg hover:bg-white/5">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="hero-bg pt-28 sm:pt-32 pb-16 sm:pb-24 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 fade-in">
+        <div class="chip mb-5">
+          <span class="dot-pulse"></span>
+          <span data-i18n="tagline">Not just a school website. A school that stays connected all year.</span>
+        </div>
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+          <span data-i18n="heroTitle1">Everything about school,</span><br/>
+          <span class="bg-gradient-to-r from-sun-400 via-sun-500 to-mint-400 bg-clip-text text-transparent" data-i18n="heroTitle2">in one place.</span>
+        </h1>
+        <p class="mt-5 text-base sm:text-lg text-muted max-w-xl leading-relaxed" data-i18n="heroSub">
+          Greenfield Academy, Pune — now with one calm home for notices, marks, moods, meetings and milestones. No more lost WhatsApp messages. No more "I didn't know."
+        </p>
+
+        <div class="mt-8">
+          <div class="text-xs uppercase tracking-widest text-muted mb-3" data-i18n="chooseRole">Choose your door</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button onclick="openRole('student')" class="role-card ink-card rounded-2xl p-4 text-left">
+              <div class="w-10 h-10 rounded-xl bg-sun-400/15 text-sun-400 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10 12 4 2 10l10 6 10-6z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+              </div>
+              <div class="font-display font-bold" data-i18n="roleStudent">Student</div>
+              <div class="text-xs text-muted mt-0.5" data-i18n="roleStudentSub">Timetable, study, grow</div>
+            </button>
+            <button onclick="openRole('parent')" class="role-card ink-card rounded-2xl p-4 text-left">
+              <div class="w-10 h-10 rounded-xl bg-mint-400/15 text-mint-400 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="font-display font-bold" data-i18n="roleParent">Parent</div>
+              <div class="text-xs text-muted mt-0.5" data-i18n="roleParentSub">Progress, notes, PTM</div>
+            </button>
+            <button onclick="openRole('teacher')" class="role-card ink-card rounded-2xl p-4 text-left">
+              <div class="w-10 h-10 rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div class="font-display font-bold" data-i18n="roleTeacher">Teacher</div>
+              <div class="text-xs text-muted mt-0.5" data-i18n="roleTeacherSub">Insights, notices, plan</div>
+            </button>
+            <button onclick="openRole('principal')" class="role-card ink-card rounded-2xl p-4 text-left">
+              <div class="w-10 h-10 rounded-xl bg-rose-400/15 text-rose-400 flex items-center justify-center mb-3">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/></svg>
+              </div>
+              <div class="font-display font-bold" data-i18n="rolePrincipal">Principal</div>
+              <div class="text-xs text-muted mt-0.5" data-i18n="rolePrincipalSub">Analytics, leads, brand</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4 text-sm text-muted">
+          <div class="flex items-center gap-2"><span class="text-sun-400">✓</span> <span data-i18n="heroF1">Free 1-month pilot</span></div>
+          <div class="flex items-center gap-2"><span class="text-sun-400">✓</span> <span data-i18n="heroF2">Works on any phone</span></div>
+          <div class="flex items-center gap-2"><span class="text-sun-400">✓</span> <span data-i18n="heroF3">English + हिंदी</span></div>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="lg:col-span-5 relative fade-in">
+        <div class="mx-auto max-w-[300px] phone-frame p-3">
+          <div class="rounded-[26px] overflow-hidden bg-ink-800">
+            <div class="bg-ink-900 px-4 py-2 flex items-center justify-between text-[10px] text-muted">
+              <span>9:41</span>
+              <div class="flex gap-1 items-center">
+                <span>●●●●</span>
+                <span>🔋</span>
+              </div>
+            </div>
+            <div class="p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] text-muted">Good morning</div>
+                  <div class="font-display font-bold text-sm">Aarav, Class 9B</div>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-sun-400 to-sun-600 flex items-center justify-center text-ink-900 font-bold text-xs">A</div>
+              </div>
+
+              <div class="bg-gradient-to-br from-sun-500/20 to-mint-500/10 border border-sun-400/20 rounded-xl p-3">
+                <div class="text-[10px] text-sun-400 font-semibold uppercase tracking-wider">Next class · 10:30</div>
+                <div class="font-display font-bold text-sm mt-0.5">Science — Ch.6 Life Processes</div>
+                <div class="text-[10px] text-muted mt-1">Room 204 · Ms. Iyer</div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <div class="ink-card rounded-xl p-2 text-center">
+                  <div class="text-lg font-display font-bold text-sun-400">87%</div>
+                  <div class="text-[9px] text-muted">Attendance</div>
+                </div>
+                <div class="ink-card rounded-xl p-2 text-center">
+                  <div class="text-lg font-display font-bold text-mint-400">14 🔥</div>
+                  <div class="text-[9px] text-muted">Streak</div>
+                </div>
+                <div class="ink-card rounded-xl p-2 text-center">
+                  <div class="text-lg font-display font-bold text-sky-400">3</div>
+                  <div class="text-[9px] text-muted">Deadlines</div>
+                </div>
+              </div>
+
+              <div class="ink-card rounded-xl p-3">
+                <div class="flex items-center gap-2 mb-2">
+                  <div class="w-6 h-6 rounded-full bg-rose-400/20 text-rose-400 flex items-center justify-center text-[10px]">🎯</div>
+                  <div class="text-xs font-semibold">Today's focus</div>
+                </div>
+                <div class="text-[11px] text-muted leading-relaxed">Finish Maths worksheet Q1–10. Revise Photosynthesis diagram.</div>
+                <div class="progress-bar mt-2"><span style="width:62%"></span></div>
+              </div>
+
+              <div class="flex gap-2">
+                <button class="flex-1 btn-primary text-[11px] py-2 rounded-lg">Open AI Buddy</button>
+                <button class="btn-ghost text-[11px] py-2 px-3 rounded-lg">Mood 🌤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating cards -->
+        <div class="absolute -left-4 top-10 ink-card rounded-xl p-3 shadow-soft hidden sm:block max-w-[180px]">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-mint-400/20 text-mint-400 flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <div class="text-[10px] text-muted">Ms. Iyer · Voice note</div>
+              <div class="text-xs font-semibold">Great work on the lab!</div>
+            </div>
+          </div>
+          <div class="voice-wave mt-2">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="absolute -right-2 bottom-16 ink-card rounded-xl p-3 shadow-soft hidden sm:block max-w-[180px]">
+          <div class="text-[10px] text-muted">You said, we did</div>
+          <div class="text-xs font-semibold mt-0.5">Water coolers installed on 2nd floor ✓</div>
+          <div class="text-[10px] text-sun-400 mt-1">Done · 2 days ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee of trust -->
+  <div class="mt-16 border-y border-white/5 py-4 overflow-hidden">
+    <div class="marquee whitespace-nowrap text-muted text-sm">
+      <span>🏫 120+ schools trust Greenfield Connect</span>
+      <span>·</span>
+      <span>👨‍👩‍👧 48,000 parents connected</span>
+      <span>·</span>
+      <span>📚 2.1M notices delivered</span>
+      <span>·</span>
+      <span>💬 98% 48-hour reply rate</span>
+      <span>·</span>
+      <span>🌱 120+ schools trust Greenfield Connect</span>
+      <span>·</span>
+      <span>👨‍👩‍👧 48,000 parents connected</span>
+      <span>·</span>
+      <span>📚 2.1M notices delivered</span>
+      <span>·</span>
+      <span>💬 98% 48-hour reply rate</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEMS ============ -->
+<section id="problems" class="py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <div class="chip mb-4"><span class="text-sun-400">✦</span> <span data-i18n="probChip">The problems we actually fixed</span></div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight" data-i18n="probTitle">
+        School used to feel like 12 WhatsApp groups.
+      </h2>
+      <p class="mt-4 text-muted text-base sm:text-lg" data-i18n="probSub">
+        We listened to students, parents and teachers. Then we rebuilt the messy parts. Here's what changed.
+      </p>
+    </div>
+
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 stagger">
+      <!-- Card 1 -->
+      <div class="problem-card ink-card rounded-2xl p-6">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-400/15 text-rose-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+          </div>
+          <div class="text-xs text-muted uppercase tracking-wider" data-i18n="prob1Old">Notices lost in chat groups</div>
+        </div>
+        <div class="my-4 flex items-center gap-2 text-sun-400">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          <div class="h-px flex-1 bg-gradient-to-r from-sun-400/40 to-transparent"></div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-mint-400/15 text-mint-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          </div>
+          <div>
+            <div class="font-display font-bold" data-i18n="prob1New">One place. One broadcast.</div>
+            <div class="text-sm text-muted mt-1" data-i18n="prob1Desc">Notices land on the website, the app, and WhatsApp — in one click. Read receipts included.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="problem-card ink-card rounded-2xl p-6">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-400/15 text-rose-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="text-xs text-muted uppercase tracking-wider" data-i18n="prob2Old">Rushed, missed parent-teacher meetings</div>
+        </div>
+        <div class="my-4 flex items-center gap-2 text-sun-400">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          <div class="h-px flex-1 bg-gradient-to-r from-sun-400/40 to-transparent"></div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-mint-400/15 text-mint-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          </div>
+          <div>
+            <div class="font-display font-bold" data-i18n="prob2New">Voice notes + action plans</div>
+            <div class="text-sm text-muted mt-1" data-i18n="prob2Desc">60-second teacher voice notes in your language. Pre-meeting prep cards. 48-hour reply promise on concerns.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="problem-card ink-card rounded-2xl p-6">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-400/15 text-rose-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+          </div>
+          <div class="text-xs text-muted uppercase tracking-wider" data-i18n="prob3Old">Teachers see marks, not the reason</div>
+        </div>
+        <div class="my-4 flex items-center gap-2 text-sun-400">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          <div class="h-px flex-1 bg-gradient-to-r from-sun-400/40 to-transparent"></div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-mint-400/15 text-mint-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-5"/></svg>
+          </div>
+          <div>
+            <div class="font-display font-bold" data-i18n="prob3New">Concept-level class insights</div>
+            <div class="text-sm text-muted mt-1" data-i18n="prob3Desc">See which topics the whole class is struggling with — not just who scored low. Reteach what matters.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="problem-card ink-card rounded-2xl p-6">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-400/15 text-rose-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-2 4-2 4 2 4 2M9 9h.01M15 9h.01"/></svg>
+          </div>
+          <div class="text-xs text-muted uppercase tracking-wider" data-i18n="prob4Old">Students struggling silently</div>
+        </div>
+        <div class="my-4 flex items-center gap-2 text-sun-400">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          <div class="h-px flex-1 bg-gradient-to-r from-sun-400/40 to-transparent"></div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-mint-400/15 text-mint-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div>
+            <div class="font-display font-bold" data-i18n="prob4New">Anonymous weekly mood check-in</div>
+            <div class="text-sm text-muted mt-1" data-i18n="prob4Desc">One tap a week. If a student needs help, the counselor gets a quiet alert. No names shared without permission.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="problem-card ink-card rounded-2xl p-6">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-400/15 text-rose-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="text-xs text-muted uppercase tracking-wider" data-i18n="prob5Old">Suggestion boxes that go nowhere</div>
+        </div>
+        <div class="my-4 flex items-center gap-2 text-sun-400">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          <div class="h-px flex-1 bg-gradient-to-r from-sun-400/40 to-transparent"></div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-mint-400/15 text-mint-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div>
+            <div class="font-display font-bold" data-i18n="prob5New">"You said, we did" tracker</div>
+            <div class="text-sm text-muted mt-1" data-i18n="prob5Desc">Every suggestion gets a public status — received, in progress, done. Students see their ideas actually land.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="problem-card ink-card rounded-2xl p-6">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-rose-400/15 text-rose-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          </div>
+          <div class="text-xs text-muted uppercase tracking-wider" data-i18n="prob6Old">No career guidance until Class 10</div>
+        </div>
+        <div class="my-4 flex items-center gap-2 text-sun-400">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          <div class="h-px flex-1 bg-gradient-to-r from-sun-400/40 to-transparent"></div>
+        </div>
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-mint-400/15 text-mint-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l3-9 4 18 3-9h4"/></svg>
+          </div>
+          <div>
+            <div class="font-display font-bold" data-i18n="prob6New">Career explorer + alumni mentors</div>
+            <div class="text-sm text-muted mt-1" data-i18n="prob6Desc">From Class 6. A quiz that maps interests to paths. Alumni mentors. An internship board. Not just "become a doctor or engineer."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how" class="py-20 sm:py-28 surface border-y border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <div class="chip mb-4"><span class="text-mint-400">⚡</span> <span data-i18n="howChip">Three steps. That's it.</span></div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight" data-i18n="howTitle">
+        From "where do I find this?" to "oh, it's right here."
+      </h2>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <div class="ink-card rounded-2xl p-6 relative">
+        <div class="absolute -top-3 -left-3 w-10 h-10 rounded-xl bg-sun-400 text-ink-900 font-display font-extrabold flex items-center justify-center text-lg">1</div>
+        <div class="mt-3 w-12 h-12 rounded-2xl bg-sun-400/15 text-sun-400 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+        </div>
+        <div class="font-display font-bold text-lg mt-4" data-i18n="step1Title">We set up your school in a day</div>
+        <p class="text-sm text-muted mt-2" data-i18n="step1Desc">Import students, classes, teachers. Add your logo, colors, domain. We migrate any existing data for free.</p>
+      </div>
+      <div class="ink-card rounded-2xl p-6 relative">
+        <div class="absolute -top-3 -left-3 w-10 h-10 rounded-xl bg-mint-400 text-ink-900 font-display font-extrabold flex items-center justify-center text-lg">2</div>
+        <div class="mt-3 w-12 h-12 rounded-2xl bg-mint-400/15 text-mint-400 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="font-display font-bold text-lg mt-4" data-i18n="step2Title">Everyone gets one link</div>
+        <p class="text-sm text-muted mt-2" data-i18n="step2Desc">Students, parents, teachers and the principal each get a simple login. WhatsApp OTP — no passwords to remember.</p>
+      </div>
+      <div class="ink-card rounded-2xl p-6 relative">
+        <div class="absolute -top-3 -left-3 w-10 h-10 rounded-xl bg-sky-400 text-ink-900 font-display font-extrabold flex items-center justify-center text-lg">3</div>
+        <div class="mt-3 w-12 h-12 rounded-2xl bg-sky-400/15 text-sky-400 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+        </div>
+        <div class="font-display font-bold text-lg mt-4" data-i18n="step3Title">The school just... flows</div>
+        <p class="text-sm text-muted mt-2" data-i18n="step3Desc">Notices land. Parents read. Teachers see insights. Counselor gets quiet alerts. You run the year, not the chaos.</p>
+      </div>
+    </div>
+
+    <!-- Dashboard previews -->
+    <div class="mt-16">
+      <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
+        <h3 class="font-display font-bold text-xl sm:text-2xl" data-i18n="previewTitle">Peek inside each dashboard</h3>
+        <div class="flex gap-1 surface rounded-xl p-1">
+          <button data-tab="student" class="tab-btn tab-active px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg" data-i18n="tabStudent">Student</button>
+          <button data-tab="parent" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-muted" data-i18n="tabParent">Parent</button>
+          <button data-tab="teacher" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-muted" data-i18n="tabTeacher">Teacher</button>
+          <button data-tab="principal" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-muted" data-i18n="tabPrincipal">Principal</button>
+        </div>
+      </div>
+
+      <!-- Student dashboard preview -->
+      <div id="preview-student" class="preview-panel ink-card rounded-3xl p-4 sm:p-6">
+        <div class="grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">Monday, 12 Aug</div>
+                <div class="font-display font-bold text-lg">Aarav's day</div>
+              </div>
+              <div class="chip"><span class="text-sun-400">🔥</span> 14-day streak</div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Now · 10:30–11:30</div>
+                <div class="font-display font-bold mt-1">Science · Life Processes</div>
+                <div class="text-xs text-muted mt-1">Room 204 · Ms. Iyer</div>
+                <div class="mt-3 flex gap-2">
+                  <span class="chip text-[10px]">📝 Notes</span>
+                  <span class="chip text-[10px]">🎥 Recording</span>
+                </div>
+              </div>
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Up next · 11:30</div>
+                <div class="font-display font-bold mt-1">Maths · Quadratic Eq.</div>
+                <div class="text-xs text-muted mt-1">Room 108 · Mr. Rao</div>
+                <div class="mt-3 flex gap-2">
+                  <span class="chip text-[10px] bg-rose-400/10 text-rose-400 border-rose-400/20">⏰ HW due</span>
+                </div>
+              </div>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sun-400 to-mint-400 flex items-center justify-center text-ink-900 font-bold text-xs">AI</div>
+                <div>
+                  <div class="font-display font-bold text-sm">Study Buddy</div>
+                  <div class="text-[10px] text-muted">Trained on your school syllabus</div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="bubble-ai rounded-2xl rounded-tl-sm p-3 text-xs max-w-md">Hey Aarav 👋 You struggled with "photosynthesis diagram" last week. Want a 5-minute recap?</div>
+                <div class="flex gap-2 flex-wrap">
+                  <button class="btn-ghost text-xs px-3 py-1.5 rounded-lg">Yes, explain simply</button>
+                  <button class="btn-ghost text-xs px-3 py-1.5 rounded-lg">Quiz me instead</button>
+                  <button class="btn-ghost text-xs px-3 py-1.5 rounded-lg">Show my mistake bank</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted mb-2">This week's mood</div>
+              <div class="flex items-center justify-between">
+                <div class="flex gap-1">
+                  <span class="text-2xl">😊</span><span class="text-2xl">🙂</span><span class="text-2xl">😐</span><span class="text-2xl">🙂</span><span class="text-2xl">😊</span>
+                </div>
+                <button class="text-xs text-sun-400 font-semibold">Check in →</button>
+              </div>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted mb-2">House points</div>
+              <div class="flex items-end gap-2">
+                <div class="font-display font-extrabold text-3xl text-sun-400">248</div>
+                <div class="text-xs text-muted pb-1">Blue House · Rank 2</div>
+              </div>
+              <div class="progress-bar mt-2"><span style="width:78%"></span></div>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted mb-2">Career explorer</div>
+              <div class="font-display font-bold text-sm">You might like:</div>
+              <div class="mt-2 space-y-1.5">
+                <div class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-sun-400"></span> Product design</div>
+                <div class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-mint-400"></span> Environmental science</div>
+                <div class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-sky-400"></span> Data storytelling</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Parent dashboard preview -->
+      <div id="preview-parent" class="preview-panel hidden ink-card rounded-3xl p-4 sm:p-6">
+        <div class="grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">Progress story · Term 1</div>
+                <div class="font-display font-bold text-lg">Aarav is finding his rhythm 🌱</div>
+              </div>
+              <button class="btn-ghost text-xs px-3 py-1.5 rounded-lg">🔊 Listen (60s)</button>
+            </div>
+            <div class="surface rounded-2xl p-4 text-sm leading-relaxed">
+              Aarav has been <b>more confident in Science</b> this term. He asked two questions in class last week — a big step. In Maths, he's solid on algebra but <b>needs practice on word problems</b>. He's been a great teammate in the football club.
+              <div class="mt-3 flex gap-2 flex-wrap">
+                <span class="chip text-[10px]">📈 Science ↑</span>
+                <span class="chip text-[10px]">📚 Maths word problems</span>
+                <span class="chip text-[10px]">⚽ Team player</span>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Pre-meeting prep · PTM on 18 Aug</div>
+                <div class="font-display font-bold text-sm mt-1">3 questions to ask</div>
+                <ol class="mt-2 space-y-1.5 text-xs text-muted list-decimal list-inside">
+                  <li>Which topic in Maths should we focus on at home?</li>
+                  <li>How is Aarav doing socially in class?</li>
+                  <li>Any book recommendations for his reading level?</li>
+                </ol>
+              </div>
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Concern Drop</div>
+                <div class="font-display font-bold text-sm mt-1">Guaranteed reply in 48 hours</div>
+                <textarea placeholder="Type your concern — it goes straight to the right teacher..." class="mt-2 w-full bg-ink-800 border border-white/10 rounded-lg p-2 text-xs resize-none h-20 focus:outline-none focus:border-sun-400"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted">Attendance · July</div>
+              <div class="flex items-end gap-2 mt-1">
+                <div class="font-display font-extrabold text-3xl text-mint-400">87%</div>
+                <div class="text-xs text-muted pb-1">2 absent, 1 late</div>
+              </div>
+              <div class="grid grid-cols-7 gap-1 mt-3">
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-rose-400/30"></div>
+                <div class="aspect-square rounded bg-rose-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+                <div class="aspect-square rounded bg-sun-400/30"></div>
+                <div class="aspect-square rounded bg-mint-400/30"></div>
+              </div>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted">Fees · Q2</div>
+              <div class="font-display font-bold text-sm mt-1">₹ 24,500</div>
+              <button class="mt-3 btn-primary w-full text-xs py-2 rounded-lg">Pay via UPI</button>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted">Smart PTM slot</div>
+              <div class="font-display font-bold text-sm mt-1">Sat 18 Aug · 10:30 AM</div>
+              <div class="text-[10px] text-muted mt-1">Async video option available if you can't make it</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher dashboard preview -->
+      <div id="preview-teacher" class="preview-panel hidden ink-card rounded-3xl p-4 sm:p-6">
+        <div class="grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">Class 9B · Science</div>
+                <div class="font-display font-bold text-lg">Concept-level insights</div>
+              </div>
+              <button class="btn-primary text-xs px-3 py-1.5 rounded-lg">+ Broadcast notice</button>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted mb-3">Topics the class is struggling with</div>
+              <div class="space-y-2">
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span>Photosynthesis — light reaction</span><span class="text-rose-400">62% weak</span></div>
+                  <div class="progress-bar"><span style="width:62%; background: linear-gradient(90deg, #fb7185, #f43f5e);"></span></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span>Quadratic equations — word problems</span><span class="text-sun-400">41% weak</span></div>
+                  <div class="progress-bar"><span style="width:41%"></span></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span>Map work — monsoon winds</span><span class="text-mint-400">18% weak</span></div>
+                  <div class="progress-bar"><span style="width:18%; background: linear-gradient(90deg, #5eead4, #14b8a6);"></span></div>
+                </div>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Workload balancer</div>
+                <div class="font-display font-bold text-sm mt-1">Wed is heavy</div>
+                <div class="text-[10px] text-rose-400 mt-1">⚠ 3 tests + 2 assignments on same day</div>
+                <button class="mt-2 text-xs text-sun-400 font-semibold">Reschedule one →</button>
+              </div>
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Voice note recorder</div>
+                <div class="font-display font-bold text-sm mt-1">Record 60s for each student</div>
+                <div class="voice-wave mt-3">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <button class="mt-2 btn-ghost text-xs px-3 py-1.5 rounded-lg">Start recording</button>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted">Question bank</div>
+              <div class="font-display font-bold text-sm mt-1">Paper builder</div>
+              <div class="text-[10px] text-muted mt-1">Pick topics, difficulty, auto-generate</div>
+              <button class="mt-2 btn-ghost text-xs w-full py-2 rounded-lg">Build paper</button>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted">Substitute lesson</div>
+              <div class="font-display font-bold text-sm mt-1">Period 4 · Free</div>
+              <div class="text-[10px] text-muted mt-1">Ready-made plan for 9B Science</div>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted">Broadcast channels</div>
+              <div class="mt-2 space-y-1.5">
+                <div class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-sun-400"></span> Website</div>
+                <div class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-mint-400"></span> App notification</div>
+                <div class="flex items-center gap-2 text-xs"><span class="w-2 h-2 rounded-full bg-sky-400"></span> WhatsApp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Principal dashboard preview -->
+      <div id="preview-principal" class="preview-panel hidden ink-card rounded-3xl p-4 sm:p-6">
+        <div class="grid lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs text-muted">This week</div>
+                <div class="font-display font-bold text-lg">School at a glance</div>
+              </div>
+              <div class="chip"><span class="dot-pulse"></span> Live</div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Notice reads</div>
+                <div class="font-display font-extrabold text-2xl mt-1 text-sun-400">94%</div>
+                <div class="text-[10px] text-mint-400 mt-1">↑ 12% vs last week</div>
+              </div>
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Event sign-ups</div>
+                <div class="font-display font-extrabold text-2xl mt-1 text-mint-400">412</div>
+                <div class="text-[10px] text-muted mt-1">Sports day · Science fest</div>
+              </div>
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Admission leads</div>
+                <div class="font-display font-extrabold text-2xl mt-1 text-sky-400">38</div>
+                <div class="text-[10px] text-muted mt-1">12 new this week</div>
+              </div>
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Fee collection</div>
+                <div class="font-display font-extrabold text-2xl mt-1 text-rose-400">82%</div>
+                <div class="text-[10px] text-muted mt-1">Q2 target</div>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Counselor-only · wellbeing</div>
+                <div class="font-display font-bold text-sm mt-1">3 quiet alerts this week</div>
+                <div class="text-[10px] text-muted mt-1">Visible only to counselor. Names protected.</div>
+                <button class="mt-2 text-xs text-sun-400 font-semibold">Review privately →</button>
+              </div>
+              <div class="surface rounded-2xl p-4">
+                <div class="text-xs text-muted">Feedback tracker</div>
+                <div class="font-display font-bold text-sm mt-1">42 suggestions · 31 done</div>
+                <div class="progress-bar mt-2"><span style="width:74%"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted">Brand</div>
+              <div class="font-display font-bold text-sm mt-1">Custom domain ready</div>
+              <div class="text-[10px] text-muted mt-1">connect.greenfieldacademy.edu</div>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs text-muted">Engagement by role</div>
+              <div class="mt-3 space-y-2">
+                <div>
+                  <div class="flex justify-between text-[10px] mb-1"><span>Parents</span><span>94%</span></div>
+                  <div class="progress-bar"><span style="width:94%"></span></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[10px] mb-1"><span>Students</span><span>87%</span></div>
+                  <div class="progress-bar"><span style="width:87%"></span></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[10px] mb-1"><span>Teachers</span><span>91%</span></div>
+                  <div class="progress-bar"><span style="width:91%"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ACHIEVEMENTS + EVENTS ============ -->
+<section class="py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-2 gap-10">
+      <!-- Achievements -->
+      <div>
+        <div class="chip mb-4"><span class="text-sun-400">🏆</span> <span data-i18n="achChip">Achievements wall</span></div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight" data-i18n="achTitle">Proud moments, shared openly.</h2>
+        <div class="mt-8 grid sm:grid-cols-2 gap-3">
+          <div class="ink-card rounded-2xl p-5">
+            <div class="text-3xl">🥇</div>
+            <div class="font-display font-bold mt-2">National Science Olympiad</div>
+            <div class="text-xs text-muted mt-1">Meera K., Class 10 — Gold · Aug 2024</div>
+          </div>
+          <div class="ink-card rounded-2xl p-5">
+            <div class="text-3xl">⚽</div>
+            <div class="font-display font-bold mt-2">Inter-school football</div>
+            <div class="text-xs text-muted mt-1">U-17 boys — Champions · July 2024</div>
+          </div>
+          <div class="ink-card rounded-2xl p-5">
+            <div class="text-3xl">🎨</div>
+            <div class="font-display font-bold mt-2">State art exhibition</div>
+            <div class="text-xs text-muted mt-1">12 students selected · June 2024</div>
+          </div>
+          <div class="ink-card rounded-2xl p-5">
+            <div class="text-3xl">🌱</div>
+            <div class="font-display font-bold mt-2">Green school award</div>
+            <div class="text-xs text-muted mt-1">For solar + rainwater project · May 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div>
+        <div class="chip mb-4"><span class="text-mint-400">📅</span> <span data-i18n="evChip">Upcoming events</span></div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight" data-i18n="evTitle">What's happening this month.</h2>
+        <div class="mt-8 space-y-3">
+          <div class="ink-card rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl bg-sun-400/15 text-sun-400 flex flex-col items-center justify-center shrink-0">
+              <div class="text-[10px] uppercase font-bold">Aug</div>
+              <div class="font-display font-extrabold text-lg leading-none">18</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold">Parent-Teacher Meeting</div>
+              <div class="text-xs text-muted mt-0.5">9:00 AM – 1:00 PM · Book your slot</div>
+            </div>
+            <button class="btn-ghost text-xs px-3 py-2 rounded-lg shrink-0">Book</button>
+          </div>
+          <div class="ink-card rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl bg-mint-400/15 text-mint-400 flex flex-col items-center justify-center shrink-0">
+              <div class="text-[10px] uppercase font-bold">Aug</div>
+              <div class="font-display font-extrabold text-lg leading-none">24</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold">Annual Sports Day</div>
+              <div class="text-xs text-muted mt-0.5">School ground · QR check-in for parents</div>
+            </div>
+            <button class="btn-ghost text-xs px-3 py-2 rounded-lg shrink-0">RSVP</button>
+          </div>
+          <div class="ink-card rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl bg-sky-400/15 text-sky-400 flex flex-col items-center justify-center shrink-0">
+              <div class="text-[10px] uppercase font-bold">Sep</div>
+              <div class="font-display font-extrabold text-lg leading-none">05</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold">Teacher's Day celebration</div>
+              <div class="text-xs text-muted mt-0.5">Student-organized · Auditorium</div>
+            </div>
+            <button class="btn-ghost text-xs px-3 py-2 rounded-lg shrink-0">Details</button>
+          </div>
+          <div class="ink-card rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl bg-rose-400/15 text-rose-400 flex flex-col items-center justify-center shrink-0">
+              <div class="text-[10px] uppercase font-bold">Sep</div>
+              <div class="font-display font-extrabold text-lg leading-none">14</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display font-bold">Hindi Diwas · Kavi Sammelan</div>
+              <div class="text-xs text-muted mt-0.5">Open to parents · Live stream available</div>
+            </div>
+            <button class="btn-ghost text-xs px-3 py-2 rounded-lg shrink-0">Join</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADMISSIONS FORM ============ -->
+<section id="admissions" class="py-20 sm:py-28 surface border-y border-white/5">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-5 gap-10 items-start">
+      <div class="lg:col-span-2">
+        <div class="chip mb-4"><span class="text-sun-400">🎓</span> <span data-i18n="admChip">Admissions 2025–26</span></div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight" data-i18n="admTitle">Let's start a conversation.</h2>
+        <p class="mt-4 text-muted" data-i18n="admSub">Tell us a little about your child. We'll reach out within one working day — no pressure, no sales pitch. Just a real chat.</p>
+        <div class="mt-6 space-y-3 text-sm">
+          <div class="flex items-center gap-3"><span class="text-sun-400">✓</span> Pre-KG to Class 11</div>
+          <div class="flex items-center gap-3"><span class="text-sun-400">✓</span> Campus visit on Saturdays</div>
+          <div class="flex items-center gap-3"><span class="text-sun-400">✓</span> Sibling & transfer discounts</div>
+        </div>
+      </div>
+      <form id="admissionForm" class="lg:col-span-3 ink-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs text-muted">Parent's name</label>
+            <input required type="text" class="mt-1 w-full bg-ink-800 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sun-400" placeholder="Your full name"/>
+          </div>
+          <div>
+            <label class="text-xs text-muted">Phone (WhatsApp)</label>
+            <input required type="tel" class="mt-1 w-full bg-ink-800 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sun-400" placeholder="+91 ..."/>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs text-muted">Child's name</label>
+            <input required type="text" class="mt-1 w-full bg-ink-800 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sun-400" placeholder="Child's name"/>
+          </div>
+          <div>
+            <label class="text-xs text-muted">Class applying for</label>
+            <select class="mt-1 w-full bg-ink-800 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sun-400">
+              <option>Pre-KG</option><option>UKG</option>
+              <option>Class 1</option><option>Class 2</option><option>Class 3</option>
+              <option>Class 4</option><option>Class 5</option><option>Class 6</option>
+              <option>Class 7</option><option>Class 8</option><option>Class 9</option>
+              <option>Class 10</option><option>Class 11</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-muted">Email</label>
+          <input required type="email" class="mt-1 w-full bg-ink-800 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sun-400" placeholder="you@example.com"/>
+        </div>
+        <div>
+          <label class="text-xs text-muted">Anything you'd like us to know? (optional)</label>
+          <textarea rows="3" class="mt-1 w-full bg-ink-800 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sun-400 resize-none" placeholder="Previous school, interests, questions..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-sm">Send inquiry →</button>
+        <div id="formSuccess" class="hidden text-center text-sm text-mint-400 py-2">✓ Thanks! We'll call you within one working day.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="py-20 sm:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <div class="chip mb-4"><span class="text-sun-400">💛</span> <span data-i18n="priceChip">Honest pricing</span></div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight" data-i18n="priceTitle">
+        Pick what fits. Try free first.
+      </h2>
+      <p class="mt-4 text-muted" data-i18n="priceSub">Every plan starts with a free 1-month pilot. No credit card. No awkward sales calls.</p>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <!-- Starter -->
+      <div class="ink-card rounded-3xl p-6 flex flex-col">
+        <div class="text-sm text-muted">Starter</div>
+        <div class="mt-2 flex items-end gap-1">
+          <div class="font-display font-extrabold text-4xl">₹14,999</div>
+          <div class="text-muted text-sm pb-1">/month</div>
+        </div>
+        <div class="text-xs text-muted mt-1">For schools up to 400 students</div>
+        <div class="h-px bg-white/10 my-5"></div>
+        <ul class="space-y-2.5 text-sm flex-1">
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Student + Parent portals</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Notice broadcast (web + app)</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Attendance + results</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Fees via UPI</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> English + Hindi</li>
+        </ul>
+        <button class="btn-ghost mt-6 py-3 rounded-xl text-sm font-semibold">Start free pilot</button>
+      </div>
+
+      <!-- Standard -->
+      <div class="price-highlight rounded-3xl p-6 flex flex-col relative">
+        <div class="absolute -top-3 left-6 btn-primary text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">Most popular</div>
+        <div class="text-sm text-muted">Standard</div>
+        <div class="mt-2 flex items-end gap-1">
+          <div class="font-display font-extrabold text-4xl">₹29,999</div>
+          <div class="text-muted text-sm pb-1">/month</div>
+        </div>
+        <div class="text-xs text-muted mt-1">Up to 1,200 students</div>
+        <div class="h-px bg-white/10 my-5"></div>
+        <ul class="space-y-2.5 text-sm flex-1">
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Everything in Starter</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Teacher portal + concept insights</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Principal analytics dashboard</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Voice notes + auto-translation</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Smart PTM slot matching</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> "You said, we did" tracker</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> WhatsApp broadcast</li>
+        </ul>
+        <button class="btn-primary mt-6 py-3 rounded-xl text-sm font-semibold">Start free pilot</button>
+      </div>
+
+      <!-- Premium -->
+      <div class="ink-card rounded-3xl p-6 flex flex-col">
+        <div class="text-sm text-muted">Premium</div>
+        <div class="mt-2 flex items-end gap-1">
+          <div class="font-display font-extrabold text-4xl">₹49,999</div>
+          <div class="text-muted text-sm pb-1">/month</div>
+        </div>
+        <div class="text-xs text-muted mt-1">Unlimited students · Custom domain</div>
+        <div class="h-px bg-white/10 my-5"></div>
+        <ul class="space-y-2.5 text-sm flex-1">
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Everything in Standard</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> AI Study Buddy (school syllabus)</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Career explorer + alumni mentors</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Internship board</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Counselor wellbeing alerts</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Custom domain + branding</li>
+          <li class="flex gap-2"><span class="text-mint-400">✓</span> Dedicated success manager</li>
+        </ul>
+        <button class="btn-ghost mt-6 py-3 rounded-xl text-sm font-semibold">Start free pilot</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="py-20 sm:py-28 surface border-y border-white/5">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto">
+      <div class="chip mb-4"><span class="text-mint-400">💬</span> <span data-i18n="contactChip">We're real humans</span></div>
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight" data-i18n="contactTitle">
+        Come say hi. Or just ask a question.
+      </h2>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-3 gap-4">
+      <a href="tel:+912012345678" class="ink-card rounded-2xl p-6 text-center hover:border-sun-400/40 transition">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-sun-400/15 text-sun-400 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="font-display font-bold mt-3">Call us</div>
+        <div class="text-sm text-muted mt-1">+91 20 1234 5678</div>
+        <div class="text-[10px] text-muted mt-1">Mon–Sat · 9 AM – 5 PM</div>
+      </a>
+      <a href="mailto:hello@greenfieldconnect.edu" class="ink-card rounded-2xl p-6 text-center hover:border-sun-400/40 transition">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-mint-400/15 text-mint-400 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+        </div>
+        <div class="font-display font-bold mt-3">Email</div>
+        <div class="text-sm text-muted mt-1">hello@greenfieldconnect.edu</div>
+        <div class="text-[10px] text-muted mt-1">Reply within 24 hours</div>
+      </a>
+      <a href="#" class="ink-card rounded-2xl p-6 text-center hover:border-sun-400/40 transition">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-sky-400/15 text-sky-400 flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="font-display font-bold mt-3">Visit</div>
+        <div class="text-sm text-muted mt-1">Lane 7, Kothrud, Pune 411038</div>
+        <div class="text-[10px] text-muted mt-1">Campus tours on Saturdays</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid md:grid-cols-4 gap-8">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sun-400 to-sun-600 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 text-ink-900" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+          </div>
+          <div class="font-display font-extrabold text-lg">Greenfield<span class="text-sun-400">Connect</span></div>
+        </div>
+        <p class="mt-4 text-sm text-muted max-w-md">A school that stays connected all year. Built in Pune, for schools that care about the little things.</p>
+        <div class="mt-4 flex gap-2">
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center" aria-label="Instagram">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center" aria-label="YouTube">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center" aria-label="WhatsApp">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3 2.9 1.2 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5 0-4.5 3.7-8.2 8.2-8.2s8.2 3.7 8.2 8.2-3.5 8.4-8 8.4z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="font-display font-bold text-sm mb-3">Platform</div>
+        <ul class="space-y-2 text-sm text-muted">
+          <li><a href="#problems" class="hover:text-sun-400">Why this?</a></li>
+          <li><a href="#how" class="hover:text-sun-400">How it works</a></li>
+          <li><a href="#portals" class="hover:text-sun-400">Portals</a></li>
+          <li><a href="#pricing" class="hover:text-sun-400">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-display font-bold text-sm mb-3">School</div>
+        <ul class="space-y-2 text-sm text-muted">
+          <li><a href="#admissions" class="hover:text-sun-400">Admissions</a></li>
+          <li><a href="#contact" class="hover:text-sun-400">Contact</a></li>
+          <li><a href="#" class="hover:text-sun-400">Careers</a></li>
+          <li><a href="#" class="hover:text-sun-400">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted">
+      <div>© 2024 Greenfield Academy, Pune. All rights reserved.</div>
+      <div>Made with 💛 for students who deserve better.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ ROLE MODAL ============ -->
+<div id="roleModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 modal-backdrop">
+  <div class="surface rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <div id="roleTitle" class="font-display font-extrabold text-2xl">Student login</div>
+          <div id="roleSub" class="text-sm text-muted mt-1">One tap. WhatsApp OTP. You're in.</div>
+        </div>
+        <button onclick="closeRole()" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs text-muted">Phone number (with WhatsApp)</label>
+          <input id="rolePhone" type="tel" class="mt-1 w-full bg-ink-800 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sun-400" placeholder="+91 98..."/>
+        </div>
+        <div>
+          <label class="text-xs text-muted">One-time password</label>
+          <div class="mt-1 flex gap-2">
+            <input type="text" maxlength="1" class="w-12 h-12 bg-ink-800 border border-white/10 rounded-xl text-center text-lg font-bold focus:outline-none focus:border-sun-400"/>
+            <input type="text" maxlength="1" class="w-12 h-12 bg-ink-800 border border-white/10 rounded-xl text-center text-lg font-bold focus:outline-none focus:border-sun-400"/>
+            <input type="text" maxlength="1" class="w-12 h-12 bg-ink-800 border border-white/10 rounded-xl text-center text-lg font-bold focus:outline-none focus:border-sun-400"/>
+            <input type="text" maxlength="1" class="w-12 h-12 bg-ink-800 border border-white/10 rounded-xl text-center text-lg font-bold focus:outline-none focus:border-sun-400"/>
+          </div>
+          <div class="text-xs text-muted mt-2">Didn't get it? <button class="text-sun-400 font-semibold">Resend</button></div>
+        </div>
+
+        <div id="roleFeatures" class="surface rounded-2xl p-4 mt-4">
+          <div class="text-xs text-muted mb-2">You'll get access to</div>
+          <div id="roleFeatureList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <button class="btn-primary w-full py-3.5 rounded-xl text-sm mt-2">Continue →</button>
+        <div class="text-[10px] text-muted text-center mt-2">Your mood data is visible only to the counselor. Always.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MOOD CHECK-IN MODAL ============ -->
+<div id="moodModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 modal-backdrop">
+  <div class="surface rounded-3xl max-w-md w-full">
+    <div class="p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div class="font-display font-extrabold text-xl">How are you feeling today?</div>
+        <button onclick="closeMood()" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-sm text-muted">This is anonymous. Only the counselor sees patterns — not names, unless you choose to share.</p>
+      <div class="mt-5 grid grid-cols-5 gap-2">
+        <button class="mood-btn ink-card rounded-2xl p-3 text-center" data-mood="great">
+          <div class="text-3xl">😄</div>
+          <div class="text-[10px] text-muted mt-1">Great</div>
+        </button>
+        <button class="mood-btn ink-card rounded-2xl p-3 text-center" data-mood="good">
+          <div class="text-3xl">🙂</div>
+          <div class="text-[10px] text-muted mt-1">Good</div>
+        </button>
+        <button class="mood-btn ink-card rounded-2xl p-3 text-center" data-mood="okay">
+          <div class="text-3xl">😐</div>
+          <div class="text-[10px] text-muted mt-1">Okay</div>
+        </button>
+        <button class="mood-btn ink-card rounded-2xl p-3 text-center" data-mood="low">
+          <div class="text-3xl">😔</div>
+          <div class="text-[10px] text-muted mt-1">Low</div>
+        </button>
+        <button class="mood-btn ink-card rounded-2xl p-3 text-center" data-mood="rough">
+          <div class="text-3xl">😞</div>
+          <div class="text-[10px] text-muted mt-1">Rough</div>
+        </button>
+      </div>
+      <textarea id="moodNote" rows="2" class="mt-4 w-full bg-ink-800 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sun-400 resize-none" placeholder="Want to tell us more? (optional)"></textarea>
+      <label class="mt-3 flex items-center gap-2 text-xs text-muted">
+        <input type="checkbox" id="moodShare" class="accent-sun-400"/>
+        I'd like the counselor to reach out to me
+      </label>
+      <button id="moodSubmit" class="btn-primary w-full py-3 rounded-xl text-sm mt-4">Save check-in</button>
+      <div id="moodThanks" class="hidden text-center text-sm text-mint-400 py-2">✓ Thanks for checking in. You're not alone.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== Theme toggle =====
+  const html = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    html.classList.toggle('dark');
+  });
+
+  // ===== Language toggle =====
+  const translations = {
+    en: {
+      login: 'Log in',
+      tagline: 'Not just a school website. A school that stays connected all year.',
+      heroTitle1: 'Everything about school,',
+      heroTitle2: 'in one place.',
+      heroSub: 'Greenfield Academy, Pune — now with one calm home for notices, marks, moods, meetings and milestones. No more lost WhatsApp messages. No more "I didn\'t know."',
+      chooseRole: 'Choose your door',
+      roleStudent: 'Student', roleStudentSub: 'Timetable, study, grow',
+      roleParent: 'Parent', roleParentSub: 'Progress, notes, PTM',
+      roleTeacher: 'Teacher', roleTeacherSub: 'Insights, notices, plan',
+      rolePrincipal: 'Principal', rolePrincipalSub: 'Analytics, leads, brand',
+      heroF1: 'Free 1-month pilot', heroF2: 'Works on any phone', heroF3: 'English + हिंदी',
+      probChip: 'The problems we actually fixed',
+      probTitle: 'School used to feel like 12 WhatsApp groups.',
+      probSub: 'We listened to students, parents and teachers. Then we rebuilt the messy parts. Here\'s what changed.',
+      howChip: 'Three steps. That\'s it.',
+      howTitle: 'From "where do I find this?" to "oh, it\'s right here."',
+      step1Title: 'We set up your school in a day',
+      step1Desc: 'Import students, classes, teachers. Add your logo, colors, domain. We migrate any existing data for free.',
+      step2Title: 'Everyone gets one link',
+      step2Desc: 'Students, parents, teachers and the principal each get a simple login. WhatsApp OTP — no passwords to remember.',
+      step3Title: 'The school just... flows',
+      step3Desc: 'Notices land. Parents read. Teachers see insights. Counselor gets quiet alerts. You run the year, not the chaos.',
+      previewTitle: 'Peek inside each dashboard',
+      tabStudent: 'Student', tabParent: 'Parent', tabTeacher: 'Teacher', tabPrincipal: 'Principal',
+      achChip: 'Achievements wall', achTitle: 'Proud moments, shared openly.',
+      evChip: 'Upcoming events', evTitle: 'What\'s happening this month.',
+      admChip: 'Admissions 2025–26', admTitle: 'Let\'s start a conversation.',
+      admSub: 'Tell us a little about your child. We\'ll reach out within one working day — no pressure, no sales pitch. Just a real chat.',
+      priceChip: 'Honest pricing',
+      priceTitle: 'Pick what fits. Try free first.',
+      priceSub: 'Every plan starts with a free 1-month pilot. No credit card. No awkward sales calls.',
+      contactChip: 'We\'re real humans',
+      contactTitle: 'Come say hi. Or just ask a question.',
+    },
+    hi: {
+      login: 'लॉगिन',
+      tagline: 'सिर्फ़ एक स्कूल वेबसाइट नहीं। एक स्कूल जो साल भर जुड़ा रहता है।',
+      heroTitle1: 'स्कूल की हर बात,',
+      heroTitle2: 'एक ही जगह।',
+      heroSub: 'ग्रीनफील्ड अकेडमी, पुणे — अब नोटिस, नंबर, मूड, मीटिंग और उपलब्धियों का एक शांत घर। कोई खोया हुआ व्हाट्सएप मैसेज नहीं। कोई "मुझे पता ही नहीं था" नहीं।',
+      chooseRole: 'अपना दरवाज़ा चुनें',
+      roleStudent: 'छात्र', roleStudentSub: 'टाइमटेबल, पढ़ाई, विकास',
+      roleParent: 'अभिभावक', roleParentSub: 'प्रगति, नोट्स, PTM',
+      roleTeacher: 'शिक्षक', roleTeacherSub: 'इनसाइट, नोटिस, प्लान',
+      rolePrincipal: 'प्रधानाचार्य', rolePrincipalSub: 'एनालिटिक्स, एडमिशन, ब्रांड',
+      heroF1: '1 महीने का फ्री पायलट', heroF2: 'किसी भी फ़ोन पर चले', heroF3: 'English + हिंदी',
+      probChip: 'वो समस्याएं जो हमने सच में सुलझाईं',
+      probTitle: 'स्कूल पहले 12 व्हाट्सएप ग्रुप जैसा लगता था।',
+      probSub: 'हमने छात्रों, अभिभावकों और शिक्षकों की सुनी। फिर बिखरी हुई चीज़ों को दोबारा बनाया। देखिए क्या बदला।',
+      howChip: 'तीन कदम। बस।',
+      howTitle: '"ये कहाँ मिलेगा?" से "अरे, यहीं तो है" तक।',
+      step1Title: 'हम एक दिन में आपका स्कूल सेटअप करते हैं',
+      step1Desc: 'छात्र, कक्षाएं, शिक्षक इम्पोर्ट करें। लोगो, रंग, डोमेन जोड़ें। पुराना डेटा मुफ़्त माइग्रेट करते हैं।',
+      step2Title: 'सबको एक लिंक',
+      step2Desc: 'छात्र, अभिभावक, शिक्षक और प्रधानाचार्य — सबको आसान लॉगिन। व्हाट्सएप OTP — कोई पासवर्ड याद नहीं।',
+      step3Title: 'स्कूल बस... बहने लगता है',
+      step3Desc: 'नोटिस पहुंचते हैं। अभिभावक पढ़ते हैं। शिक्षकों को इनसाइट मिलते हैं। काउंसलर को शांत अलर्ट। आप साल चलाते हैं, अफ़रातफ़री नहीं।',
+      previewTitle: 'हर डैशबोर्ड की झलक',
+      tabStudent: 'छात्र', tabParent: 'अभिभावक', tabTeacher: 'शिक्षक', tabPrincipal: 'प्रधानाचार्य',
+      achChip: 'उपलब्धियां', achTitle: 'गर्व के पल, खुलकर साझा।',
+      evChip: 'आगामी कार्यक्रम', evTitle: 'इस महीने क्या हो रहा है।',
+      admChip: 'प्रवेश 2025–26', admTitle: 'आइए बातचीत शुरू करें।',
+      admSub: 'अपने बच्चे के बारे में थोड़ा बताइए। हम एक कार्यदिवस में संपर्क करेंगे — कोई दबाव नहीं, कोई सेल्स पिटच नहीं। बस एक सच्ची बातचीत।',
+      priceChip: 'ईमानदार कीमत',
+      priceTitle: 'जो फ़िट हो वो चुनें। पहले फ्री में आज़माएं।',
+      priceSub: 'हर प्लान 1 महीने के फ्री पायलट से शुरू। कोई क्रेडिट कार्ड नहीं। कोई अजीब सेल्स कॉल नहीं।',
+      contactChip: 'हम असली इंसान हैं',
+      contactTitle: 'आइए, नमस्ते कहिए। या बस एक सवाल पूछिए।',
+    }
+  };
+  let currentLang = 'en';
+  const langToggle = document.getElementById('langToggle');
+  const langLabel = document.getElementById('langLabel');
+  langToggle.addEventListener('click', () => {
+    currentLang = currentLang === 'en' ? 'hi' : 'en';
+    langLabel.textContent = currentLang.toUpperCase();
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+    });
+  });
+
+  // ===== Dyslexia toggle =====
+  const dysToggle = document.getElementById('dysToggle');
+  dysToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dyslexic');
+    dysToggle.classList.toggle('bg-sun-400/20');
+  });
+
+  // ===== Mobile menu =====
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  // ===== Dashboard tabs =====
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.preview-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => { b.classList.remove('tab-active'); b.classList.add('text-muted'); });
+      btn.classList.add('tab-active'); btn.classList.remove('text-muted');
+      panels.forEach(p => p.classList.add('hidden'));
+      document.getElementById('preview-' + btn.dataset.tab).classList.remove('hidden');
+    });
+  });
+
+  // ===== Role modal =====
+  const roleModal = document.getElementById('roleModal');
+  const roleTitle = document.getElementById('roleTitle');
+  const roleSub = document.getElementById('roleSub');
+  const roleFeatureList = document.getElementById('roleFeatureList');
+  const roleData = {
+    student: {
+      title: 'Student login',
+      sub: 'Your day, your growth, your voice — all in one place.',
+      features: ['Today · timetable', 'Study · AI buddy', 'Grow · clubs & career', 'Voice · mood check-in', 'Achievement portfolio']
+    },
+    parent: {
+      title: 'Parent login',
+      sub: 'Plain-language progress. Real teacher voice. 48-hour reply promise.',
+      features: ['Progress story', 'Teacher voice notes', 'Pre-meeting prep', 'Concern Drop', 'Smart PTM slot', 'Fees via UPI']
+    },
+    teacher: {
+      title: 'Teacher login',
+      sub: 'One-click broadcast. Concept insights. Less paperwork.',
+      features: ['Notice broadcast', 'Concept insights', 'Workload balancer', 'Question bank', 'Voice recorder', 'Sub plans']
+    },
+    principal: {
+      title: 'Principal login',
+      sub: 'See the whole school. Protect student wellbeing. Grow admissions.',
+      features: ['Engagement analytics', 'Feedback tracker', 'Counselor alerts', 'Admission leads', 'Fee overview', 'Custom domain']
+    }
+  };
+  function openRole(role) {
+    const d = roleData[role];
+    roleTitle.textContent = d.title;
+    roleSub.textContent = d.sub;
+    roleFeatureList.innerHTML = d.features.map(f => `<span class="chip text-[11px]">${f}</span>`).join('');
+    roleModal.classList.remove('hidden');
+    roleModal.classList.add('flex');
+  }
+  function closeRole() {
+    roleModal.classList.add('hidden');
+    roleModal.classList.remove('flex');
+  }
+  roleModal.addEventListener('click', (e) => { if (e.target === roleModal) closeRole(); });
+
+  // ===== Mood modal (triggered from hero phone mockup) =====
+  const moodModal = document.getElementById('moodModal');
+  document.querySelectorAll('[onclick*="mood"]').forEach(b => {
+    // handled inline below
+  });
+  // Attach mood button from phone mockup
+  document.querySelector('.phone-frame')?.closest('.lg\\:col-span-5')?.querySelectorAll('button').forEach(b => {
+    if (b.textContent.includes('Mood')) {
+      b.addEventListener('click', () => {
+        moodModal.classList.remove('hidden');
+        moodModal.classList.add('flex');
+      });
+    }
+  });
+  function closeMood() {
+    moodModal.classList.add('hidden');
+    moodModal.classList.remove('flex');
+  }
+  moodModal.addEventListener('click', (e) => { if (e.target === moodModal) closeMood(); });
+
+  document.querySelectorAll('.mood-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+  document.getElementById('moodSubmit').addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('moodThanks').classList.remove('hidden');
+    setTimeout(() => {
+      closeMood();
+      document.getElementById('moodThanks').classList.add('hidden');
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('moodNote').value = '';
+    }, 1500);
+  });
+
+  // ===== Admission form =====
+  document.getElementById('admissionForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('formSuccess').classList.remove('hidden');
+    e.target.reset();
+    setTimeout(() => document.getElementById('formSuccess').classList.add('hidden'), 4000);
+  });
+
+  // ===== ESC closes modals =====
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeRole(); closeMood(); }
+  });
+</script>
+</body>
+</html>
